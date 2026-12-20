@@ -42,3 +42,12 @@ mvn verify
 ## Review
 
 PR бүрийг `review-checklist.md`-ээр шалгана.
+
+## Хэсэг 2–3: PR #1 ба review
+
+[PR #1](https://github.com/Saraanaa/lab-15/pull/1) дээр хоёр boundary асуултыг inline байдлаар бичиж, хоёуланд нь тайлбар хариу өгсөн. AI review-ийн дэлгэрэнгүй [review-ai.md](./review-ai.md)-д байна.
+
+| Олдвор | Checklist-ийн чиглэл | Авторын хариу |
+|---|---|---|
+| `multiply`-ийн `int` overflow-ийн үр дүн тестгүй байсан | Зөв байдал / BVA | Java `int` wrap-around-ийг зориуд хадгалж, boundary тестээр баталгаажуулсан |
+| `Integer.MIN_VALUE / -1` тусгай тохиолдол тестгүй байсан | Зөв байдал / BVA | Java-ийн `int` үр дүнг regression тестээр баталгаажуулсан |
