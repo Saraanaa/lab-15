@@ -53,6 +53,12 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("multiply: int overflow Java-ийн wrap-around")
+    void multiplyOverflowWraps() {
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
     @DisplayName("divide: энгийн тохиолдол")
     void divideBasic() {
         assertEquals(5, calc.divide(10, 2));
@@ -68,5 +74,11 @@ class CalculatorTest {
     @DisplayName("divide: тэгээр хуваахад алдаа шиднэ")
     void divideByZeroThrows() {
         assertThrows(IllegalArgumentException.class, () -> calc.divide(10, 0));
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 Java-ийн int үр дүн")
+    void divideMinimumValueByNegativeOne() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
 }
