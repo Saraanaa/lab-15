@@ -51,10 +51,20 @@ PR бүрийг `review-checklist.md`-ээр шалгана.
 |---|---|---|
 | `multiply`-ийн `int` overflow-ийн үр дүн тестгүй байсан | Зөв байдал / BVA | Java `int` wrap-around-ийг зориуд хадгалж, boundary тестээр баталгаажуулсан |
 | `Integer.MIN_VALUE / -1` тусгай тохиолдол тестгүй байсан | Зөв байдал / BVA | Java-ийн `int` үр дүнг regression тестээр баталгаажуулсан |
+| `percentOf`-ийн `b == 0` үр дүн `divide`-ийн бодлогоос ялгаатай байсан | Зөв байдал / BVA | Лабын шаардлагын дагуу `0` буцаахыг тестээр баримтжуулж, inline хэлэлцүүлгийг resolve хийсэн |
 
 ## Хэсэг 4: PR #2 — хувь тооцоолол
 
-[PR #2](https://github.com/Saraanaa/lab-15/pull/2)-т `percentOf` нэмсэн. Эхний commit-д зориуд үлдээсэн naming, brace болон whitespace алдаанаас Checkstyle зургаан зөрчил илрүүлж улаан болсон; гаралт [pr2-1-checkstyle.txt](./results/pr2-1-checkstyle.txt)-д байна. Зөвхөн хэв маягийг зассаны дараа 12 тест амжилттай болсон ч JaCoCo 70% coverage харуулж, 80%-ийн шаардлагад хүрээгүй; гаралт [pr2-2-coverage.txt](./results/pr2-2-coverage.txt)-д байна. Энгийн хувь болон тэг хуваагчийн замын хоёр тест нэмсний дараа 14 тест, Checkstyle, coverage бүгд амжилттай болж GitHub `build` ногоон болсон; гаралт [mvn-verify-pr2-final.txt](./results/mvn-verify-pr2-final.txt)-д байна. Zero-divisor behavior-ийн inline асуултад хариулж, thread-ийг resolve хийсний дараа PR #2 squash merge хийгдсэн. Дэлгэрэнгүй review тэмдэглэл [review-ai.md](./review-ai.md)-д бий.
+[PR #2](https://github.com/Saraanaa/lab-15/pull/2)-т `percentOf` нэмсэн гурван commit дараах CI түүхтэй: [run #7 — Checkstyle failure](https://github.com/Saraanaa/lab-15/actions/runs/50629988743), [run #8 — JaCoCo failure](https://github.com/Saraanaa/lab-15/actions/runs/50630192790), [run #9 — success](https://github.com/Saraanaa/lab-15/actions/runs/50630303925). Эхний шатанд Checkstyle зургаан зөрчил илрүүлсэн; дэлгэрэнгүй [pr2-1-checkstyle.txt](./results/pr2-1-checkstyle.txt)-д бий. Хоёр дахь шатанд Checkstyle болон 12 тест амжилттай ч JaCoCo 70% coverage харуулж, 80%-ийн босго унасан; [pr2-2-coverage.txt](./results/pr2-2-coverage.txt)-г үзнэ үү. Гурав дахь шатанд хоёр тест нэмснээр нийт 14 тест ажиллаж, бүх gate ногоон болсон; лог [pr2-3-green.txt](./results/pr2-3-green.txt)-д бий.
+
+Улаан CI логийн мөрүүд:
+
+```text
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:3.3.1:check (checkstyle-check) on project lab15-review-ci: You have 6 Checkstyle violations.
+[WARNING] Rule violated for bundle lab15-review-ci: lines covered ratio is 0.70, but expected minimum is 0.80
+```
+
+Zero-divisor behavior-ийн inline асуултад хариулж, thread-ийг resolve хийсний дараа PR #2 squash merge хийгдсэн. Дэлгэрэнгүй review тэмдэглэл [review-ai.md](./review-ai.md)-д бий.
 
 ## Дүгнэлт
 
