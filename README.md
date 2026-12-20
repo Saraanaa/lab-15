@@ -22,6 +22,12 @@ Maven төсөл: энгийн тооны машин + гурван хаалга
 2. **Surefire** — нэгжийн тестүүд, нэг ч тест унавал улаан
 3. **JaCoCo** — шугамын хамралт **80%-иас доош** бол улаан
 
+## Хэсэг 1: `main` хамгаалалт
+
+`Protect main branch` ruleset идэвхтэй; зөвхөн `main`-д үйлчилнэ. PR шаардана (solo хувилбар тул approvals = 0), `build` status check болон up-to-date branch шаардана, force push хориглоно, bypass list хоосон.
+
+Шууд push-ийн туршилт татгалзсан: `GH013: Repository rule violations found for refs/heads/main`, `Changes must be made through a pull request`, `Required status check "build" is expected`. Бүрэн гаралт: `results/direct-push-rejected.txt`.
+
 ## Локал ажиллуулах
 
 ```bash
