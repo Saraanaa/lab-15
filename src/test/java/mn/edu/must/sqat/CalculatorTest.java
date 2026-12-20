@@ -81,4 +81,16 @@ class CalculatorTest {
     void divideMinimumValueByNegativeOne() {
         assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
+
+    @Test
+    @DisplayName("percentOf: хуваарьт эзлэх хувь")
+    void percentOfBasic() {
+        assertEquals(12.5, calc.percentOf(25, 200));
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваагч тэг үед")
+    void percentOfByZero() {
+        assertEquals(0, calc.percentOf(25, 0));
+    }
 }
